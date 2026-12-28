@@ -49,6 +49,7 @@ as $$
   );
 $$;
 revoke all on function private.is_active_account() from public, anon, authenticated;
+grant execute on function private.is_active_account() to authenticated;
 
 drop policy if exists agent_applications_read_own_or_admin on public.agent_applications;
 create policy agent_applications_read_own_or_admin
