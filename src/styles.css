@@ -28,3 +28,5 @@
 .approve{background:#1b493a;border:1px solid #34745d;color:#a1e8c7}
 .reject{background:#442b35;border:1px solid #784454;color:#f1afbc}
 @media(max-width:700px){.reviewArea{padding:15px}.subpanel{padding:16px}.registerLink{font-size:11px}.application{padding:13px}}
+
+.application input{display:block;width:100%;margin-top:12px;background:#0a1220;border:1px solid #2a3852;border-radius:9px;padding:11px;color:#f3f5ff;outline:0}.application input:focus{border-color:#8879ed}
