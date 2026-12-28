@@ -14,6 +14,12 @@ Bilingual Bangla/English React + Vite prototype with separate User, Agent and Ad
 - `/user`, `/agent`, `/admin` separate sign-in pages
 - `/user/dashboard`, `/agent/dashboard`, `/admin/dashboard` protected dashboard views
 
+## Admin access policy
+- There is no public Admin registration, Admin application, or self-service Admin role request.
+- Every new Auth signup receives only the `user` role from the trusted database trigger.
+- Client roles can read their own profile and edit only `full_name`; clients cannot insert profiles or change `role` or `account_status`.
+- Admin provisioning is restricted to the project owner through a trusted, audited database operation; never expose a service-role key in the browser.
+
 ## Agent onboarding
 - Signed-in users can submit a business application from the User dashboard.
 - Users can read only their own application records.
