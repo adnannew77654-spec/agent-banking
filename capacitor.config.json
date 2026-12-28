@@ -1,0 +1,8 @@
+{
+  "appId": "com.agentbanking.app",
+  "appName": "Agent Banking",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#090d18"
+  }
+}
