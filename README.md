@@ -1,4 +1,4 @@
-# Agent Banking — Starter v0.1
+# Agent Banking — Starter v0.2
 
 Bilingual Bangla/English React + Vite prototype with separate User, Agent and Admin entry points.
 
@@ -10,15 +10,25 @@ Bilingual Bangla/English React + Vite prototype with separate User, Agent and Ad
 
 ## Routes
 - `/` portal selector
+- `/register` user registration (new accounts are always role=user)
 - `/user`, `/agent`, `/admin` separate sign-in pages
-- `/user/dashboard`, `/agent/dashboard`, `/admin/dashboard` dashboard previews
+- `/user/dashboard`, `/agent/dashboard`, `/admin/dashboard` protected dashboard views
 
-## Current authentication behavior
-- Supabase email/password sign-in uses `signInWithPassword`.
-- After sign-in, the app reads the signed-in user's own `profiles.role` and `account_status` row; the requested portal is allowed only when role matches and status is active.
-- Dashboard routes re-check the current user and profile.
+## Agent onboarding
+- Signed-in users can submit a business application from the User dashboard.
+- Users can read only their own application records.
+- Only an active Admin can review pending applications.
+- Approving an application promotes a profile from user to agent using a database trigger; rejecting it leaves the applicant as a user.
+- Only one pending application per user is allowed. Rejected applicants may submit a new one.
+- No document uploads or sensitive identity numbers are collected in this starter.
+
+## Authentication and security
+- Supabase email/password sign-up and sign-in are used.
+- The database trigger creates each new profile with role=user; the public registration form cannot choose Agent or Admin.
+- Sign-in and dashboard routes check the database profile role and active account status.
 - Agent/Admin role assignment must be performed only by a trusted operator; never trust user-editable metadata for authorization.
-- The current sign-in form requires Supabase environment variables. No account creation or password reset flow is exposed yet.
+- Frontend uses only the Supabase publishable key. Never expose service_role or secret keys in browser code.
+- RLS is enabled on the onboarding table: applicants can insert/read only their own requests; active admins can read and review applications.
 
-## Safety
-This is a development prototype only. Dashboard values are demo placeholders. No deposits, withdrawals, transfers, balance mutations, or live money movement are implemented. The current starter schema is not a complete financial ledger or production authorization system. Never expose Supabase service-role or secret keys in frontend code. Do not process real funds without applicable Bangladesh authorization, licensed partner, KYC/AML controls, security review and audit.
+## Safety status
+This is a development prototype only. Dashboard values are demo placeholders. No deposits, withdrawals, transfers, balance mutations, or live money movement are implemented. The current starter schema is not a complete financial ledger or production authorization system. Do not process real funds without applicable Bangladesh authorization, licensed partner, KYC/AML controls, security review and audit.
