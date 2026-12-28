@@ -23,7 +23,7 @@ jobs:
         run: npm run build
         env:
           GITHUB_PAGES: "true"
-          VITE_APP_TARGET: user
+          VITE_APP_TARGET: web
           VITE_SUPABASE_URL: https://fnjecpaopsknknvskybc.supabase.co
           VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_IivZQ0d4_KrlrH4safvWzQ_qyR6nOk4
       - name: Configure Pages
