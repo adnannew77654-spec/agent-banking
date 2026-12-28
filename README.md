@@ -1,6 +1,12 @@
-# Agent Banking — Starter v0.2
+# Agent Banking — Multi-app starter
 
-Bilingual Bangla/English React + Vite prototype with separate User, Agent and Admin entry points.
+A shared React + Vite codebase that builds three separate Android apps and one User web app. All clients use the same Supabase Auth and database.
+
+## App targets
+- `VITE_APP_TARGET=user`: User Android app and public User web app.
+- `VITE_APP_TARGET=agent`: Agent-only Android app.
+- `VITE_APP_TARGET=admin`: Admin-only Android app.
+- Each Android build has its own Capacitor application ID and app name.
 
 ## Setup
 1. Install Node.js 20+.
@@ -8,33 +14,20 @@ Bilingual Bangla/English React + Vite prototype with separate User, Agent and Ad
 3. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
 4. Run `npm install`, then `npm run dev`.
 
-## Routes
-- `/` portal selector
-- `/register` user registration (new accounts are always role=user)
-- `/user`, `/agent`, `/admin` separate sign-in pages
-- `/user/dashboard`, `/agent/dashboard`, `/admin/dashboard` protected dashboard views
+## Identity and access
+- All public signups create only the `user` role.
+- Agent role is granted only after an active Admin approves an Agent application.
+- No public Admin registration or Admin application exists. The project owner provisions Admin access through a trusted, audited process.
+- The Admin Android app can review Agent applications and suspend/reactivate User or Agent accounts with a required reason.
+- Account status changes are written to `admin_logs`; the Admin UI shows recent audit entries.
+- Suspended accounts are denied access by database RLS policies for onboarding, KYC and transaction data. Profile status remains readable so the account can display its state.
+- Client code never receives the Supabase service-role or secret key. Only the publishable key is embedded in public clients.
 
-## Admin access policy
-- There is no public Admin registration, Admin application, or self-service Admin role request.
-- Every new Auth signup receives only the `user` role from the trusted database trigger.
-- Client roles can read their own profile and edit only `full_name`; clients cannot insert profiles or change `role` or `account_status`.
-- Admin provisioning is restricted to the project owner through a trusted, audited database operation; never expose a service-role key in the browser.
-
-## Agent onboarding
-- Signed-in users can submit a business application from the User dashboard.
-- Users can read only their own application records.
-- Only an active Admin can review pending applications.
-- Approving an application promotes a profile from user to agent using a database trigger; rejecting it leaves the applicant as a user.
-- Only one pending application per user is allowed. Rejected applicants may submit a new one.
-- No document uploads or sensitive identity numbers are collected in this starter.
-
-## Authentication and security
-- Supabase email/password sign-up and sign-in are used.
-- The database trigger creates each new profile with role=user; the public registration form cannot choose Agent or Admin.
-- Sign-in and dashboard routes check the database profile role and active account status.
-- Agent/Admin role assignment must be performed only by a trusted operator; never trust user-editable metadata for authorization.
-- Frontend uses only the Supabase publishable key. Never expose service_role or secret keys in browser code.
-- RLS is enabled on the onboarding table: applicants can insert/read only their own requests; active admins can read and review applications.
+## Shared backend
+- All three Android apps and the web app use the same Supabase project and Auth user identities.
+- Role and account status are verified against `public.profiles`; client-editable metadata is never used for authorization.
+- Admin account suspension grants only the required profile columns to authenticated users and relies on the existing active-admin RLS update policy.
+- Migration: `supabase/migrations/20261228210000_admin_account_controls.sql`.
 
 ## Safety status
-This is a development prototype only. Dashboard values are demo placeholders. No deposits, withdrawals, transfers, balance mutations, or live money movement are implemented. The current starter schema is not a complete financial ledger or production authorization system. Do not process real funds without applicable Bangladesh authorization, licensed partner, KYC/AML controls, security review and audit.
+This remains a development/demo prototype. Dashboard balances and transaction counts are placeholders. No deposits, withdrawals, transfers, balance mutations, or live money movement are implemented. Do not process real funds without applicable Bangladesh authorization, a licensed partner, KYC/AML controls, independent security review and audit.
