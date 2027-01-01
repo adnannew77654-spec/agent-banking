@@ -56,3 +56,5 @@
 
 
 #premium-plan{scroll-margin-top:22px;position:relative}#premium-plan.premiumPanelFocus{outline:2px solid #9a8cff;outline-offset:5px;box-shadow:0 0 0 8px #8d7cff18,0 18px 55px #0005;transition:box-shadow .2s ease,outline-color .2s ease}
+
+.authSwitch{margin:18px 0 10px;text-align:center;color:#aab6ce;font-size:13px}.textAction{display:inline;padding:0;border:0;background:transparent;color:#b8adff;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}.authBack{display:block;width:100%;margin:10px 0 0;padding:12px;text-align:center;font:inherit;cursor:pointer}
