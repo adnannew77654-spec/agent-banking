@@ -53,3 +53,6 @@
 
 
 .premiumLockedCard{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px;background:#171a31;border:1px solid #62558f;border-radius:12px;color:#d9d2ff}.premiumLockedCard>svg{color:#b7adff}.premiumLockedCard p{margin:0;color:#aab6ce;font-size:12px;line-height:1.6}.premiumLockedCard .primary{max-width:260px;margin-top:6px}
+
+
+#premium-plan{scroll-margin-top:22px;position:relative}#premium-plan.premiumPanelFocus{outline:2px solid #9a8cff;outline-offset:5px;box-shadow:0 0 0 8px #8d7cff18,0 18px 55px #0005;transition:box-shadow .2s ease,outline-color .2s ease}
