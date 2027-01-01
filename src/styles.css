@@ -37,3 +37,14 @@
 .accountIdCard{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0;padding:15px 18px;background:#111a2b;border:1px solid #354365;border-radius:13px}.accountIdCard span{color:#9ba9c4;font-size:12px}.accountIdCard strong{font-size:21px;letter-spacing:2px;color:#b7adff}.accountIdCard button,.secondaryAction{margin-left:auto;border:1px solid #4b4c83;background:#211f42;color:#d3ccff;border-radius:8px;padding:9px 13px}.premiumLockDialog{position:relative;width:min(410px,100%);padding:30px 24px;text-align:center;background:#141e32;border:1px solid #5a508e;border-radius:20px;box-shadow:0 25px 90px #000b}.premiumLockDialog h2{margin:16px 0 8px}.premiumLockDialog p{color:#aab6ce;line-height:1.6}.premiumLockDialog .primary{margin-top:16px}.lockBadge{width:58px;height:58px;display:grid;place-items:center;margin:auto;border-radius:18px;background:#7565e52b;color:#b7adff}.premiumLockDialog .secondaryAction{margin:12px auto 0;background:transparent}.premiumPanel .pasteField{display:flex;gap:8px}.premiumPanel .pasteField input{flex:1;min-width:0}.premiumPanel .pasteField button{border:1px solid #465477;background:#202c44;color:#dbe4f8;border-radius:9px;padding:0 14px}@media(max-width:520px){.accountIdCard{gap:8px}.accountIdCard strong{font-size:18px}.accountIdCard button{margin-left:0}}
 
 .services button.serviceLocked{border-color:#62558f;background:linear-gradient(135deg,#171a31,#121b2b)}.serviceLockIcon{margin-left:auto!important;color:#d0c4ff!important;flex-shrink:0}
+
+/* Consistent controls across Admin, Premium, and Support panels */
+.reviewArea label{display:block;margin:14px 0 7px;color:#b9c5dc;font-size:12px}
+.reviewArea input,.reviewArea select,.reviewArea textarea{display:block;width:100%;max-width:100%;min-width:0;background:#0a1220;border:1px solid #2a3852;border-radius:9px;padding:12px;color:#f3f5ff;font:inherit;outline:0}
+.reviewArea textarea{min-height:78px;resize:vertical}
+.reviewArea input:focus,.reviewArea select:focus,.reviewArea textarea:focus{border-color:#8879ed}
+.reviewArea button{cursor:pointer}
+.reviewArea button:disabled{opacity:.55;cursor:not-allowed}
+.reviewArea .pasteField{display:flex;gap:8px;align-items:stretch}
+.reviewArea .pasteField input{flex:1}
+.reviewArea .pasteField button{flex:0 0 auto;border:1px solid #465477;background:#202c44;color:#dbe4f8;border-radius:9px;padding:0 14px}
